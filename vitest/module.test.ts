@@ -116,7 +116,7 @@ describe('TestPlatform', () => {
   it('should execute the commandHandlers', async () => {
     expect(testPlatform.door).toBeDefined();
     if (!testPlatform.door) return;
-    expect(Object.keys(testPlatform.door.behaviors.supported)).toHaveLength(6); // ["descriptor", "matterbridge", "identify", "booleanState", "powerSource", "eveHistory"]
+    expect(testPlatform.door.getAllClusterServerNames()).toHaveLength(6); // ["descriptor", "matterbridge", "identify", "booleanState", "powerSource", "eveHistory"]
     await testPlatform.door.executeCommandHandler('identify', { identifyTime: 5 }, 'identify', {} as any, testPlatform.door);
     await testPlatform.door.executeCommandHandler(
       'triggerEffect',
